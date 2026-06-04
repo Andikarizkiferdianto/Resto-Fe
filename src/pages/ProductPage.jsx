@@ -34,13 +34,12 @@ const ProductPage = () => {
     m.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // LOGIC PAGINATION: Motong array data jadi per 6 item
+  // LOGIC PAGINATION: Memotong array data jadi per 6 item
   const totalPages = Math.ceil(finalFilteredData.length / itemsPerPage);
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = finalFilteredData.slice(indexOfFirstItem, indexOfLastItem);
 
-  // Kalau ngetik di kolom search atau pindah kategori, halamannya di-reset ke 1
   const handleSearch = (e) => {
     setSearchTerm(e.target.value);
     setCurrentPage(1);
